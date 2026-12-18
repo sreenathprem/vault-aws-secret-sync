@@ -85,6 +85,32 @@ resource "vault_secrets_sync_aws_destination" "aws_sm" {
   ]
 }
 
+# On destroy, purge the destination before Terraform deletes it. The demo scripts
+# create associations outside Terraform, and Vault will not delete a destination
+# that still has any ("sync destination still contains associations").
+# Depending on the KV mount too makes the purge run while the mount still exists.
+resource "terraform_data" "purge_sync_destination" {
+  input = {
+    vault_addr  = var.vault_addr
+    namespace   = local.demo_namespace_fq
+    destination = vault_secrets_sync_aws_destination.aws_sm.name
+    tfvars_file = abspath("${path.module}/terraform.tfvars")
+  }
+
+  provisioner "local-exec" {
+    when    = destroy
+    command = "${path.module}/../scripts/purge-sync-destination.sh"
+    environment = {
+      VAULT_ADDR      = self.input.vault_addr
+      VAULT_NAMESPACE = self.input.namespace
+      SYNC_DEST       = self.input.destination
+      TFVARS_FILE     = self.input.tfvars_file
+    }
+  }
+
+  depends_on = [vault_mount.kv]
+}
+
 # ---------------------------------------------------------------------------
 # Governance: who may change which secrets (policy documents in ./policies)
 # ---------------------------------------------------------------------------

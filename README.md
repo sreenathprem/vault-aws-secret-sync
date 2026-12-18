@@ -136,6 +136,12 @@ This is a demo, not a production reference. Before reusing it:
 (cd terraform && terraform destroy)   # removes the namespace, destination and IAM users
 ```
 
+If you skip the cleanup script, `terraform destroy` still works: before it deletes the sync destination it
+runs [scripts/purge-sync-destination.sh](scripts/purge-sync-destination.sh). That script deletes the
+destination with `purge=true`, so Vault removes any associations the scenes left behind, and their AWS copies.
+Without this step Vault refuses with "sync destination still contains associations". The script needs a
+valid Vault token: it uses `VAULT_TOKEN` if set, otherwise `vault_token` from `terraform.tfvars`.
+
 ## License
 
 [MIT](LICENSE)
