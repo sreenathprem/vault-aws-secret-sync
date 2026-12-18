@@ -1,0 +1,17 @@
+# Full lifecycle of the payments team's own secrets...
+path "${kv_mount}/data/${secret_dir}/*" {
+  capabilities = ["create", "read", "update", "patch", "list"]
+}
+path "${kv_mount}/metadata/${secret_dir}/*" {
+  capabilities = ["read", "list"]
+}
+# ...rotating them with the central password policy...
+path "sys/policies/password/${password_policy}/generate" {
+  capabilities = ["read"]
+}
+# ...and checking that the sync to AWS succeeded.
+path "sys/sync/destinations/aws-sm/${sync_destination}/associations" {
+  capabilities = ["read"]
+}
+# No access to sys/sync/destinations/*: only the platform team decides
+# where secrets are synced to.

@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SecretsManagerDemoSecrets",
+      "Effect": "Allow",
+      "Action": "secretsmanager:*",
+      "Resource": "arn:aws:secretsmanager:*:*:secret:prod/*"
+    },
+    {
+      "Sid": "SecretsManagerList",
+      "Effect": "Allow",
+      "Action": ["secretsmanager:ListSecrets", "secretsmanager:GetRandomPassword"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IamDemoUsers",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateUser", "iam:DeleteUser", "iam:GetUser", "iam:TagUser", "iam:UntagUser",
+        "iam:PutUserPolicy", "iam:GetUserPolicy", "iam:DeleteUserPolicy", "iam:ListUserPolicies",
+        "iam:ListAttachedUserPolicies", "iam:ListGroupsForUser",
+        "iam:CreateAccessKey", "iam:DeleteAccessKey", "iam:ListAccessKeys"
+      ],
+      "Resource": "arn:aws:iam::*:user/vault-sync-demo-*"
+    },
+    {
+      "Sid": "TroubleshootingReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups", "logs:FilterLogEvents", "logs:GetLogEvents",
+        "cloudwatch:GetMetricStatistics", "cloudtrail:LookupEvents",
+        "iam:SimulatePrincipalPolicy", "iam:GetPolicy", "iam:GetPolicyVersion"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

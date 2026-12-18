@@ -1,0 +1,6 @@
+path "${kv_mount}/data/prod/orders/*" {
+  capabilities = ["create", "read", "update", "patch", "list"]
+}
+path "${kv_mount}/metadata/prod/orders/*" {
+  capabilities = ["read", "list"]
+}

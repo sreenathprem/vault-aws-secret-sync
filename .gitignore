@@ -1,0 +1,23 @@
+# Credentials
+.demo.env
+.env
+*.pem
+*.tfvars
+!*.tfvars.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+
+# Python
+.venv/
+__pycache__/
+
+# OS
+.DS_Store
+
+# Local tooling
+.github/modernize/
